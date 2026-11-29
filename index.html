@@ -253,10 +253,10 @@ body.dark .library-shell{color:#123c2d!important}
 .certificate-viewer-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#064b35;color:#fff4dd}
 .certificate-viewer-head strong{display:block;font:700 19px Georgia,serif}.certificate-viewer-head small{display:block;margin-top:4px;color:#e7d7b0;font-size:12px}
 .certificate-viewer-head button{border:0;border-radius:50%;width:38px;height:38px;background:#fff3dc;color:#064b35;font-size:21px;cursor:pointer}
-.certificate-viewer-body{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.certificate-viewer-body{padding:18px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
 .certificate-image-wrap{background:#f2eee5;border:1px solid #e0d5c0;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:230px}
-.certificate-image-wrap img{width:100%;height:auto;max-height:480px;object-fit:contain}
-.certificate-pdf-wrap{display:grid;gap:8px}.certificate-pdf-wrap iframe{width:100%;height:480px;border:1px solid #d8d0c0;border-radius:10px;background:#fff}
+.certificate-image-wrap img{width:100%;height:auto;max-height:620px;object-fit:contain}
+.certificate-pdf-wrap{display:grid;gap:8px}.certificate-pdf-wrap iframe{width:100%;height:480px;border:1px solid #d8d0c0;border-radius:10px;background:#fff;display:none}
 .pdf-fallback-note{font-size:12px;color:#5f685e;line-height:1.5}
 .certificate-viewer-actions{display:flex;gap:10px;justify-content:center;padding:0 18px 20px;flex-wrap:wrap}
 @media(max-width:700px){.certificate-viewer-body{grid-template-columns:1fr}.certificate-pdf-wrap iframe{height:380px}.stair-copy{top:5%}.stair-rail{height:60%}.stair-skip{right:12px;bottom:12px}.stair-avatar{bottom:8%;transform:translateX(-50%) scale(.8)}}
@@ -314,6 +314,24 @@ body.dark .library-shell{color:#123c2d!important}
 @media(prefers-reduced-motion:reduce){.bloom-petal,.bloom-center,.bloom-stem,.bloom-leaf,.library-chandelier,.sunlight-beam,.library-plant span{animation:none!important;opacity:1!important;transform:none!important}}
 /* ================= END V9 VISUAL OVERRIDES ================= */
 
+
+/* V10 immersive flower portal: bloom opens across the entire viewport */
+.flower-transition{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at center,#234a34 0%,#0b2119 62%,#030c09 100%)}
+.flower-transition.active{visibility:visible;opacity:1;animation:portalFade 1.65s cubic-bezier(.2,.7,.15,1) forwards}
+.portal-halo{position:absolute;width:18vmin;height:18vmin;border-radius:50%;background:radial-gradient(circle,#fffde5 0%,#ffe6a0 25%,#d99c4d 50%,#315d3c 72%,transparent 74%);box-shadow:0 0 70px 25px #ffe6a066;transform:scale(.05);animation:portalCore 1.55s ease-out forwards}
+.portal-flower{position:relative;width:20vmin;height:20vmin;min-width:150px;min-height:150px;filter:drop-shadow(0 15px 28px #0009);transform:scale(.18) rotate(-18deg);animation:portalFlowerOpen 1.55s cubic-bezier(.12,.72,.12,1) forwards}
+.portal-flower i{position:absolute;left:50%;top:50%;width:31vmin;height:52vmin;max-width:310px;max-height:520px;margin-left:-15.5vmin;margin-top:-49vmin;transform-origin:50% 94%;transform:rotate(var(--a)) scale(.18);border-radius:58% 58% 48% 48%;border:1px solid #fff0c58a;background:radial-gradient(ellipse at 48% 22%,#fff9df 0%,#f8dda0 18%,#e8b85f 42%,#b56c39 75%,#643a2a 100%);box-shadow:inset 0 0 32px #fff8, inset 0 -18px 30px #713d3155;animation:portalPetalOpen 1.45s cubic-bezier(.12,.72,.12,1) forwards}
+.portal-flower i:nth-child(even){background:radial-gradient(ellipse at 48% 22%,#fff4d2 0%,#edc77e 22%,#d99b55 54%,#8d5037 100%)}
+.portal-flower b{position:absolute;left:50%;top:50%;width:17vmin;height:17vmin;min-width:60px;min-height:60px;transform:translate(-50%,-50%) scale(.1);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbd0,#f3cb70 34%,#b87831 70%,#58341f);border:5px solid #f9e5a6;box-shadow:0 0 55px #ffe6a6;animation:portalCenter 1.1s .2s ease-out forwards}
+.portal-caption{position:absolute;bottom:8vh;color:#fff2cf;font:700 11px Georgia,serif;letter-spacing:.38em;text-shadow:0 2px 12px #000;opacity:0;animation:portalCaption .6s .45s forwards}
+@keyframes portalPetalOpen{0%{transform:rotate(var(--a)) scale(.08) translateY(8vmin);opacity:.1}55%{opacity:1}100%{transform:rotate(var(--a)) scale(1.12) translateY(0);opacity:1}}
+@keyframes portalFlowerOpen{0%{transform:scale(.18) rotate(-18deg)}65%{transform:scale(.9) rotate(5deg)}100%{transform:scale(1.08) rotate(0)}}
+@keyframes portalCore{0%{transform:scale(.05);opacity:0}55%{opacity:1}100%{transform:scale(2.8);opacity:.9}}
+@keyframes portalCenter{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes portalCaption{to{opacity:.85}}
+@keyframes portalFade{0%{opacity:1}58%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.flower-transition,.flower-transition *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
@@ -327,7 +345,16 @@ body.dark .library-shell{color:#123c2d!important}
     <div class="welcome-copy"><span>WELCOME TO MY WORLD</span><strong>MD Muzahidul Islam</strong><small>Learn · Build · Create</small></div>
     <button class="welcome-enter" id="enterPortfolio" type="button">Explore Portfolio <span>↗</span></button>
   </div>
-</div><div class="grain"></div><div class="cursor-glow"></div><div class="progress" id="progress"></div>
+</div>
+<div class="flower-transition" id="flowerTransition" aria-hidden="true">
+  <div class="portal-halo"></div><div class="portal-flower">
+    <i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i>
+    <i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i>
+    <i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i>
+    <b></b>
+  </div><div class="portal-caption">WELCOME INTO MY WORLD</div>
+</div>
+<div class="grain"></div><div class="cursor-glow"></div><div class="progress" id="progress"></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">M</span><span>MD Muzahidul Islam</span></a><nav id="nav"><a href="#home">হোম</a><a href="#about">আমার সম্পর্কে</a><a href="#skills">দক্ষতা</a><a href="#knowledge-library">নোট লাইব্রেরি</a><a href="#projects">প্রকল্প</a><a href="#education">শিক্ষা</a><a href="#certificates">সনদ</a><a href="#contact">যোগাযোগ</a></nav><div class="nav-actions"><button class="site-language-btn" id="siteLanguageToggle" type="button" aria-label="Switch website language">বাংলা</button><button class="round-btn" id="themeBtn" aria-label="রঙ পরিবর্তন">☾</button><button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button></div></div></header>
 <main>
 <section class="hero" id="home"><div class="waterfall-glow"></div><div class="wrap"><div class="hero-grid"><div class="hero-copy"><div class="kicker reveal"><span class="dot"></span> সিএসই শিক্ষার্থী · সফটওয়্যার ও প্রযুক্তিপ্রেমী</div><h1 class="reveal delay-1">আমি <span class="gold">মুজাহিদুল</span><br>ইসলাম</h1><p class="role reveal delay-2">কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং শিক্ষার্থী</p><p class="intro reveal delay-2">সফটওয়্যার তৈরি, অ্যান্ড্রয়েড অ্যাপ, কৃত্রিম বুদ্ধিমত্তাভিত্তিক অটোমেশন এবং রোবোটিকস নিয়ে কাজ করতে ও শিখতে ভালোবাসি। বাস্তব সমস্যার প্রযুক্তিনির্ভর সমাধান তৈরি করাই আমার আগ্রহ।</p><div class="hero-actions reveal delay-3"><a class="btn btn-green magnetic" href="#projects">⌘ আমার প্রকল্প দেখুন</a><a class="btn btn-outline magnetic" href="#contact">✉ যোগাযোগ করুন</a></div><div class="socials reveal delay-3"><a href="https://github.com/muzahidul86233" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a><a href="https://www.linkedin.com/in/md-muzahidul-islam-19b4a8400/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="#contact" aria-label="ইমেইল">✉</a></div></div><div class="hero-art parallax"><div class="orbit"></div><div class="focus-card"><span><i>⌘</i> সফটওয়্যার উন্নয়ন</span><span><i>✦</i> এআই অটোমেশন</span><span><i>▣</i> অ্যান্ড্রয়েড অ্যাপ</span><span><i>⚙</i> রোবোটিকস</span></div><div class="portrait-frame" id="heroPortrait"><img src="./assets/profile.webp" alt="মুজাহিদুল ইসলামের পেশাদার ছবি"></div><div class="float-chip">কোডিং · শেখা · তৈরি</div></div></div><div class="stats reveal"><div class="stat"><i>♧</i><div><b>চলমান</b><small>সিএসই ডিগ্রি</small></div></div><div class="stat"><i>⌘</i><div><b>৫+</b><small>বাস্তব প্রকল্প</small></div></div><div class="stat"><i>⚙</i><div><b>এআই ও আইওটি</b><small>অনুশীলন ও অনুসন্ধান</small></div></div><div class="stat"><i>✦</i><div><b>নিয়মিত</b><small>নতুন কিছু শেখা</small></div></div></div></div></section>
@@ -359,7 +386,7 @@ body.dark .library-shell{color:#123c2d!important}
 </footer>
 <div class="certificate-viewer" id="certificateViewer" role="dialog" aria-modal="true" aria-label="Certificate viewer">
  <div class="certificate-viewer-card"><div class="certificate-viewer-head"><div><strong id="certificateViewerTitle">BONGO Academy Certificate</strong><small>Original certificate · PDF preview</small></div><button type="button" id="closeCertificateViewer" aria-label="Close certificate">✕</button></div>
- <div class="certificate-viewer-body"><div class="certificate-image-wrap"><img id="certificateViewerImage" src="./assets/certificates/android-season-1-preview.png" alt="Certificate preview"></div><div class="certificate-pdf-wrap"><div class="pdf-fallback-note">The certificate image preview remains visible above. Open or download the original PDF below if your browser cannot display PDFs inline.</div><iframe id="certificateViewerFrame" title="Original certificate PDF" loading="lazy"></iframe></div></div>
+ <div class="certificate-viewer-body"><div class="certificate-image-wrap"><img id="certificateViewerImage" src="./assets/certificates/android-season-1-preview.png" alt="Certificate preview"></div><div class="certificate-pdf-wrap"><div class="pdf-fallback-note">Certificate preview is shown clearly on the left. Use the buttons below to open the original PDF in a new tab or download it.</div><iframe id="certificateViewerFrame" title="Original certificate PDF" loading="lazy"></iframe></div></div>
  <div class="certificate-viewer-actions"><a id="certificateViewerOpenPdf" class="btn btn-green" href="./assets/certificates/android-season-1.pdf" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a><a id="certificateViewerDownload" class="btn btn-outline" href="./assets/certificates/android-season-1.pdf" download>Download PDF ↓</a></div></div></div><button class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
 
 <div class="library-modal" id="libraryModal" role="dialog" aria-modal="true" aria-label="3D Knowledge Library"><div class="library-shell"><div class="library-top"><div><strong>MUZAHIDUL'S KNOWLEDGE LIBRARY</strong><small>শেলফ থেকে একটি স্কিল বেছে নিন। নোট পড়তে স্কিলের কার্ডে ক্লিক করুন।</small></div><div class="library-controls"><button class="lib-control" id="languageToggle" aria-label="Change library language">বাংলা / English</button><button class="lib-control" id="soundToggle">🔊 সাউন্ড চালু</button><button class="lib-control" id="ambienceToggle">♫ পরিবেশের শব্দ: বন্ধ</button><button class="lib-control" id="closeLibrary">বন্ধ করুন ✕</button></div></div><div class="lib-room" id="libRoom">
@@ -509,7 +536,7 @@ function finishStaircase(){const intro=$('#staircaseIntro');if(!intro)return;cle
 function startStaircase(){const intro=$('#staircaseIntro');if(!intro)return;clearTimeout(staircaseTimer);intro.classList.remove('revealing','show');void intro.offsetWidth;intro.classList.add('show');if(soundEnabled){ensureAudio();for(let i=0;i<14;i++)setTimeout(()=>{if(soundEnabled&&libraryModal.classList.contains('open'))footstep()},i*520)}staircaseTimer=setTimeout(finishStaircase,8200)}
 $('#skipStaircase').addEventListener('click',finishStaircase);
 $('#openLibrary').addEventListener('click',()=>{libraryModal.classList.add('open');document.body.style.overflow='hidden';setLibraryLanguage(websiteLanguage||'en');startStaircase();if(soundEnabled){ensureAudio();footstep()}});
-function closeLib(){clearTimeout(staircaseTimer);$('#staircaseIntro').classList.remove('show','revealing');libraryModal.classList.remove('open');skillModal.classList.remove('open');document.body.style.overflow='';}
+function closeLib(){clearTimeout(staircaseTimer);$('#staircaseIntro').classList.remove('show','revealing');bloomPortal(()=>{libraryModal.classList.remove('open');skillModal.classList.remove('open');document.body.style.overflow='';});} 
 $('#closeLibrary').addEventListener('click',closeLib);$('#closeSkill').addEventListener('click',()=>skillModal.classList.remove('open'));
 $('#soundToggle').addEventListener('click',()=>{
  soundEnabled=!soundEnabled;
@@ -603,8 +630,11 @@ let bookTouchX=null;
 $('#book').addEventListener('touchstart',e=>{bookTouchX=e.changedTouches[0].clientX},{passive:true});
 $('#book').addEventListener('touchend',e=>{if(bookTouchX===null)return;const dx=e.changedTouches[0].clientX-bookTouchX;if(Math.abs(dx)>45)turnPage(dx<0?1:-1);bookTouchX=null},{passive:true});
 
-window.addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('done'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?500:3900));
-$('#enterPortfolio').addEventListener('click',()=>$('#loader').classList.add('done'));
+let portalBusy=false;
+function bloomPortal(after){if(portalBusy)return;portalBusy=true;const portal=$('#flowerTransition');portal.classList.remove('active');void portal.offsetWidth;portal.classList.add('active');setTimeout(()=>{if(after)after();},780);setTimeout(()=>{portal.classList.remove('active');portalBusy=false;},1750)}
+function enterPortfolio(){if(!$('#loader').classList.contains('done'))$('#loader').classList.add('done');bloomPortal();}
+window.addEventListener('load',()=>setTimeout(enterPortfolio,window.matchMedia('(prefers-reduced-motion: reduce)').matches?500:3900));
+$('#enterPortfolio').addEventListener('click',enterPortfolio);
 const progress=$('#progress'),toTop=$('#toTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';toTop.classList.toggle('show',scrollY>500);if(innerWidth>800){const shift=Math.min(scrollY*.12,90);$('.hero-art').style.translate=`0 ${shift}px`}$$('section[id]').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>0)s.classList.add('seen')})}addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
 $('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('open'));$$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
@@ -617,7 +647,7 @@ $$('.magnetic').forEach(btn=>{btn.addEventListener('pointermove',e=>{if(innerWid
 $('#themeBtn').addEventListener('click',()=>{const dark=document.body.classList.toggle('dark');if(dark){document.documentElement.style.setProperty('--paper','#17251f');document.documentElement.style.setProperty('--paper2','#20352b');document.documentElement.style.setProperty('--ink','#f7f0df');document.documentElement.style.setProperty('--muted','#c4cbbf');document.documentElement.style.setProperty('--card','rgba(32,53,43,.92)');document.documentElement.style.setProperty('--line','#45604f');document.documentElement.style.setProperty('--shadow','0 18px 45px rgba(0,0,0,.25)');$('#themeBtn').textContent='☀'}else{['--paper','--paper2','--ink','--muted','--card','--line','--shadow'].forEach((p,i)=>document.documentElement.style.removeProperty(p));$('#themeBtn').textContent='☾'}});
 
 
-// Certificate viewer: preview image is always visible; original PDF is bundled locally.
+// Certificate viewer: reliable image-first preview with direct original PDF links.
 const certificateViewer=$('#certificateViewer');
 function showCertificate(link){
  const pdf=link.getAttribute('href');
@@ -629,16 +659,15 @@ function showCertificate(link){
  $('#certificateViewerTitle').textContent=title;
  $('#certificateViewerImage').src=image;
  $('#certificateViewerImage').alt=title+' certificate preview';
- $('#certificateViewerFrame').src=pdf+'#view=FitH';
- $('#certificateViewerOpenPdf').href=pdf;
- $('#certificateViewerOpenPdf').textContent=websiteLanguage==='en'?'Open original PDF ↗':'মূল PDF খুলুন ↗';
- $('#certificateViewerDownload').href=pdf;
- $('#certificateViewerDownload').textContent=websiteLanguage==='en'?'Download PDF ↓':'PDF ডাউনলোড করুন ↓';
- certificateViewer.classList.add('open');
- document.body.style.overflow='hidden';
+ const open=$('#certificateViewerOpenPdf'),download=$('#certificateViewerDownload');
+ open.href=pdf;open.target='_blank';open.rel='noopener noreferrer';
+ open.textContent=websiteLanguage==='en'?'Open original PDF ↗':'মূল PDF খুলুন ↗';
+ download.href=pdf;download.removeAttribute('target');download.setAttribute('download',pdf.split('/').pop());
+ download.textContent=websiteLanguage==='en'?'Download PDF ↓':'PDF ডাউনলোড করুন ↓';
+ certificateViewer.classList.add('open');document.body.style.overflow='hidden';
 }
 $$('.cert-preview-link,.cert-open').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showCertificate(link)}));
-function closeCertificateViewer(){certificateViewer.classList.remove('open');$('#certificateViewerFrame').src='about:blank';document.body.style.overflow=libraryModal.classList.contains('open')||skillModal.classList.contains('open')||readerModal.classList.contains('open')?'hidden':''}
+function closeCertificateViewer(){certificateViewer.classList.remove('open');document.body.style.overflow=libraryModal.classList.contains('open')||skillModal.classList.contains('open')||readerModal.classList.contains('open')?'hidden':''}
 $('#closeCertificateViewer').addEventListener('click',closeCertificateViewer);
 certificateViewer.addEventListener('click',e=>{if(e.target===certificateViewer)closeCertificateViewer()});
 

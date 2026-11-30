@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Zero to Hero in Android (Java) · Master Certificate",
+    "organization": "Bongo Academy",
+    "duration": "106.2 hours",
+    "issue_date": "30 November 2026",
+    "credential_id": "BA-2026-9NS5TM2H",
+    "verification_url": "https://bongoacademy.com/verify/BA-2026-9NS5TM2H",
+    "pdf": "assets/certificates/android-master.pdf",
+    "preview": "assets/certificates/android-master-preview.png",
+    "note": "Completes Seasons 1, 2 and 3"
+  },
+  {
+    "title": "Zero to Hero in Android · Season 1",
+    "organization": "Bongo Academy",
+    "duration": "23.2 hours",
+    "issue_date": "29 November 2026",
+    "credential_id": "BA-2026-2W68W8QD",
+    "verification_url": "https://bongoacademy.com/verify/BA-2026-2W68W8QD",
+    "pdf": "assets/certificates/android-season-1.pdf",
+    "preview": "assets/certificates/android-season-1-preview.png",
+    "note": null
+  },
+  {
+    "title": "Zero to Hero in Android · Season 2",
+    "organization": "Bongo Academy",
+    "duration": "39.1 hours",
+    "issue_date": "29 November 2026",
+    "credential_id": "BA-2026-648RKB2R",
+    "verification_url": "https://bongoacademy.com/verify/BA-2026-648RKB2R",
+    "pdf": "assets/certificates/android-season-2.pdf",
+    "preview": "assets/certificates/android-season-2-preview.png",
+    "note": null
+  },
+  {
+    "title": "Zero to Hero in Android · Season 3",
+    "organization": "Bongo Academy",
+    "duration": "43.9 hours",
+    "issue_date": "29 November 2026",
+    "credential_id": "BA-2026-TWZ7AMYR",
+    "verification_url": "https://bongoacademy.com/verify/BA-2026-TWZ7AMYR",
+    "pdf": "assets/certificates/android-season-3.pdf",
+    "preview": "assets/certificates/android-season-3-preview.png",
+    "note": null
+  },
+  {
+    "title": "Zero to Hero in Robotics · Season 1",
+    "organization": "Bongo Academy",
+    "duration": "17 hours",
+    "issue_date": "29 November 2026",
+    "credential_id": "BA-2026-12VX544N",
+    "verification_url": "https://bongoacademy.com/verify/BA-2026-12VX544N",
+    "pdf": "assets/certificates/robotics-season-1.pdf",
+    "preview": "assets/certificates/robotics-season-1-preview.png",
+    "note": null
+  },
+  {
+    "title": "শুদ্ধ উচ্চারণ, আবৃত্তি ও উপস্থাপনা",
+    "organization": "বাংলা আবৃত্তি কোর্স",
+    "pdf": "assets/certificates/bangla-recitation-certificate.pdf",
+    "preview": "assets/certificates/bangla-recitation-certificate-preview.png",
+    "verification_url": null
+  }
+]
